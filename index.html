@@ -1,0 +1,28 @@
+<script>
+function getParam(name) {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(name);
+}
+
+window.onload = function () {
+  const customerId = getParam("id");
+
+  const apiUrl = "https://script.google.com/macros/s/AKfycbzrUUildo0dQ5cI0vPG5f4B55IRGJPCTe3E3R7gTfzcWouzWrLVxATsqpzlm9CIN2P1Ag/exec";
+
+  fetch(apiUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      id: customerId
+    })
+  });
+
+  const formsUrl = "https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAO__TcrXvRUNDlYSlpFVjFNSjRFNzE5WENBWVlQUjg5Uy4u";
+
+  setTimeout(function () {
+    window.location.href = formsUrl;
+  }, 500);
+};
+</script>
